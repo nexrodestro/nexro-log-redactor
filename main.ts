@@ -35,7 +35,7 @@ function keys(s) {
       while (e < n && (T[s.charCodeAt(e)] & 1)) e++;
       if (e - i >= 14) { // 'k_' plus at least 12 run chars
         if (!parts) parts = [];
-        parts.push(s.slice(last, st), '[KEY]');
+        parts.push(s.slice(last, st) + '[KEY]');
         last = e;
         i = s.indexOf('k_', e);
         continue;
@@ -75,7 +75,7 @@ function emails(s) {
     }
     if (end) {
       if (!parts) parts = [];
-      parts.push(s.slice(last, st), '[EMAIL]');
+      parts.push(s.slice(last, st) + '[EMAIL]');
       last = end;
       i = s.indexOf('@', end);
     } else {
